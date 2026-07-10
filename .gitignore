@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+*.key
+*.pem
+**/secrets/
+
+# Data
+data/chroma_db/
+data/embeddings_cache/
+data/sample_docs/*.pdf
+data/sample_docs/*.docx
+data/sample_docs/*.csv
+
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb_metadata/
+
+# Logs
+logs/
+*.log
+mlruns/
+wandb/
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+test-results/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# MLflow
+mlartifacts/
