@@ -1,10 +1,49 @@
-# RAG System
-
-> Enterprise-grade Retrieval-Augmented Generation system with modular pipeline, advanced RAG techniques, evaluation, observability, and deployment.
+# RAG Complete Pipeline
 
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/user/rag-system/actions/workflows/ci.yml/badge.svg)](https://github.com/user/rag-system/actions)
+[![CI](https://github.com/sathish4ds/Rag-Complete-pipe-line-/actions/workflows/ci.yml/badge.svg)](https://github.com/sathish4ds/Rag-Complete-pipe-line-/actions)
+
+> A production-ready, modular RAG framework — not another chatbot demo.
+
+---
+
+## Why I Built This
+
+During enterprise GenAI projects, I found myself repeatedly rebuilding the same RAG components for different use cases.
+
+This project is my attempt to create a **reusable enterprise RAG framework** that demonstrates production-ready design patterns rather than a simple chatbot.
+
+It includes **modular ingestion**, **multiple chunking strategies**, **hybrid retrieval**, **reranking**, **evaluation**, **observability**, and **deployment**.
+
+The goal is to help AI engineers build **scalable RAG systems** instead of one-off demos.
+
+---
+
+## Project Overview
+
+**RAG Complete Pipeline** is an end-to-end Retrieval-Augmented Generation system built in Python 3.11. It provides a modular architecture covering everything from document ingestion to production deployment, with built-in evaluation and observability.
+
+- **8 document formats** — PDF, DOCX, TXT, CSV, XLSX, JSON, HTML, Markdown
+- **6 chunking strategies** — Fixed, Recursive, Semantic, Page-wise, Section-aware, Sliding Window
+- **4 vector backends** — Chroma, FAISS, Qdrant, Weaviate
+- **6 retrieval methods** — Dense, BM25, Hybrid, Multi-Query, Parent-Child, Context Compression
+- **9 advanced RAG techniques** — Self-RAG, HyDE, Corrective RAG, Adaptive RAG, Graph RAG, and more
+- **4 LLM providers** — OpenAI, Gemini, Claude, Ollama
+
+---
+
+## Demo
+
+<!-- Drop your screenshots into assets/screenshots/ and they'll appear here automatically -->
+
+| Streamlit UI | Chat Interface |
+|:---:|:---:|
+| ![Streamlit UI](assets/screenshots/streamlit-ui.png) | ![Chat Window](assets/screenshots/chat-window.png) |
+
+| Retrieved Chunks | Evaluation Dashboard |
+|:---:|:---:|
+| ![Retrieved Chunks](assets/screenshots/retrieved-chunks.png) | ![Evaluation Dashboard](assets/screenshots/evaluation-dashboard.png) |
 
 ---
 
@@ -36,9 +75,12 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
+---
+
 ## Features
 
 ### Core Pipeline
+
 | Component | Options |
 |-----------|---------|
 | **Ingestion** | PDF, DOCX, TXT, CSV, XLSX, JSON, HTML, Markdown |
@@ -50,17 +92,19 @@
 | **LLM** | OpenAI, Gemini, Claude, Ollama |
 
 ### Advanced RAG
+
 - Query rewriting & expansion
 - Hypothetical Document Embeddings (HyDE)
-- Self-RAG (retrieve → check → generate → critique → regenerate)
-- Corrective RAG (relevance check → web search fallback)
+- Self-RAG (retrieve -> check -> generate -> critique -> regenerate)
+- Corrective RAG (relevance check -> web search fallback)
 - Adaptive RAG (route by query complexity)
 - Agentic retrieval (tool-calling agent)
-- **Knowledge Graph RAG** (entity extraction + graph traversal)
-- **Multi-modal RAG** (text + image understanding)
-- **SQL RAG** (text-to-SQL querying)
+- Knowledge Graph RAG (entity extraction + graph traversal)
+- Multi-modal RAG (text + image understanding)
+- SQL RAG (text-to-SQL querying)
 
 ### Evaluation & Observability
+
 | Feature | Tools |
 |---------|-------|
 | **Metrics** | Faithfulness, Context Precision/Recall, Answer Relevancy, Groundedness, Hallucination Score |
@@ -73,29 +117,20 @@
 ## Quick Start
 
 ### Prerequisites
+
 - Python 3.11+
-- OpenAI API key (or alternative LLM)
+- OpenAI API key (or alternative LLM provider)
 
 ### Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/user/rag-system.git
-cd rag-system
-
-# Setup virtual environment
+git clone https://github.com/sathish4ds/Rag-Complete-pipe-line-.git
+cd Rag-Complete-pipe-line-
 python3.11 -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\Activate.ps1
-
-# Install dependencies
 pip install -r requirements.txt
 pip install -r requirements-dev.txt
-
-# Configure environment
 cp .env.example .env
-# Edit .env with your API keys
-
-# Setup pre-commit hooks
 pre-commit install
 ```
 
@@ -109,88 +144,33 @@ LANGCHAIN_API_KEY=ls-your-key     # Optional
 LANGCHAIN_TRACING_V2=true         # Optional
 ```
 
+### Start the System
+
+```bash
+# API server (development mode with hot reload)
+make dev
+
+# Streamlit UI
+make run-ui
+```
+
+- API: http://localhost:8000
+- API Docs: http://localhost:8000/docs
+- UI: http://localhost:8501
+
 ---
 
 ## Usage
 
-### Start the API Server
-
-```bash
-# Development (hot reload)
-make dev
-
-# Production
-make run-api
-# API available at http://localhost:8000
-# Docs at http://localhost:8000/docs
-```
-
-### Start the UI
-
-```bash
-make run-ui
-# UI available at http://localhost:8501
-```
-
 ### API Endpoints
 
-#### `POST /ingest` — Ingest Documents
-
-```bash
-curl -X POST http://localhost:8000/ingest \
-  -H "Content-Type: application/json" \
-  -d '{
-    "file_paths": ["data/sample_docs/example.pdf"],
-    "chunk_strategy": "recursive",
-    "chunk_size": 512,
-    "chunk_overlap": 128,
-    "embedding_model": "text-embedding-3-large"
-  }'
-```
-
-#### `POST /query` — Ask Questions
-
-```bash
-curl -X POST http://localhost:8000/query \
-  -H "Content-Type: application/json" \
-  -d '{
-    "query": "What is the main topic of the document?",
-    "top_k": 5,
-    "retrieval_strategy": "dense",
-    "rerank": true
-  }'
-```
-
-#### `POST /evaluate` — Evaluate RAG Quality
-
-```bash
-curl -X POST http://localhost:8000/evaluate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "questions": ["What is RAG?"],
-    "answers": ["RAG combines retrieval and generation..."],
-    "contexts": [["Retrieval-Augmented Generation..."]],
-    "evaluator_type": "ragas"
-  }'
-```
-
-#### `POST /evaluate/benchmark` — Benchmark Strategies
-
-```bash
-curl -X POST http://localhost:8000/evaluate/benchmark \
-  -H "Content-Type: application/json" \
-  -d '{
-    "queries": ["What is machine learning?"],
-    "ground_truth": [["machine learning", "artificial intelligence"]],
-    "strategies": ["dense", "bm25", "hybrid"]
-  }'
-```
-
-#### `GET /health` — Health Check
-
-```bash
-curl http://localhost:8000/health
-```
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/ingest` | POST | Ingest documents into the vector store |
+| `/query` | POST | Ask questions against ingested documents |
+| `/evaluate` | POST | Evaluate RAG quality with RAGAS/DeepEval |
+| `/evaluate/benchmark` | POST | Benchmark different retrieval strategies |
+| `/health` | GET | Health check |
 
 ### Python SDK
 
@@ -228,20 +208,13 @@ answer = llm.generate(f"Answer based on: {results[0].page_content}")
 ## Docker Deployment
 
 ```bash
-# Build and start all services
 docker compose build
 docker compose up -d
 
-# Services:
-# - API: http://localhost:8000
-# - UI:  http://localhost:8501
-# - Chroma: http://localhost:8001
-
-# View logs
-docker compose logs -f
-
-# Stop
-docker compose down
+# Services
+# - API:      http://localhost:8000
+# - UI:       http://localhost:8501
+# - Chroma:   http://localhost:8001
 ```
 
 ---
@@ -265,77 +238,17 @@ Run with: `jupyter lab notebooks/` or `pip install jupytext && jupytext --to not
 
 ---
 
-## Project Structure
-
-```
-rag-system/
-├── app/                    # Main application
-│   ├── ingestion/          # Document loaders (8 formats)
-│   ├── chunking/           # Chunking strategies (6)
-│   ├── embeddings/         # Embedding providers + caching
-│   ├── vectordb/           # Vector DB backends (4)
-│   ├── retrieval/          # Retrieval strategies (6)
-│   ├── reranking/          # Cross-encoder reranking
-│   ├── llm/                # LLM providers (4) + fallback
-│   ├── prompts/            # Prompt templates
-│   ├── evaluation/         # RAGAS + DeepEval + metrics
-│   ├── observability/      # LangSmith + MLflow + W&B
-│   ├── advanced_rag/       # Self-RAG, HyDE, GraphRAG, etc.
-│   ├── api/                # FastAPI server
-│   ├── ui/                 # Streamlit dashboard
-│   ├── config/             # Pydantic settings
-│   └── utils/              # Decorators, exceptions, helpers
-├── notebooks/              # 10 Jupyter notebooks
-├── tests/                  # Unit + integration + API tests
-├── docker/                 # Dockerfile + compose
-├── scripts/                # Shell scripts
-├── examples/               # Example usage scripts
-└── docs/                   # Documentation
-```
-
----
-
 ## Testing
 
 ```bash
-# Run all tests with coverage
-make test
-
-# Unit tests only
-make test-unit
-
-# Integration tests
-make test-integration
-
-# API tests
-make test-api
+make test              # All tests with coverage
+make test-unit         # Unit tests only
+make test-integration  # Integration tests
+make test-api          # API tests
 ```
-
----
-
-## Coding Standards
-
-- **SOLID principles** — Single responsibility, dependency injection
-- **Config-driven** — Pydantic settings from `.env` + YAML
-- **Fully typed** — Mypy strict mode
-- **Error handling** — Custom exception hierarchy
-- **Logging** — Structured JSON logging with structlog
-- **Testing** — pytest with 80%+ coverage
 
 ---
 
 ## License
 
 MIT
-
----
-
-## Key Design Decisions
-
-| Decision | Choice | Rationale |
-|----------|--------|-----------|
-| Framework | LangChain | Mature RAG ecosystem, LangSmith integration |
-| Vector DB | Chroma | Simple, file-based, zero-config |
-| LLM | OpenAI | Best structured output, streaming |
-| Embeddings | text-embedding-3-large | Highest quality via API |
-| Evaluation | RAGAS + DeepEval | Industry standard metrics |
